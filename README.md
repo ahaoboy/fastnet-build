@@ -1,0 +1,1 @@
+https://fw.koolcenter.com/binary/fastnet/

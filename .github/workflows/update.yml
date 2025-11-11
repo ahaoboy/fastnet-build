@@ -1,0 +1,31 @@
+name: update
+
+permissions:
+  contents: write
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+env:
+  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    name: build
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v3
+
+      - name: build
+        run: |
+          bash ./download.sh
+
+      - name: release gz
+        uses: ncipollo/release-action@v1
+        with:
+          tag: nightly
+          artifacts: "dist/*"
+          allowUpdates: true
